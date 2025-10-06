@@ -1,0 +1,961 @@
+1.CLASSES AND OBJECTS
+
+using System;
+
+namespace StudentDetailsDemo
+{
+    // Class to handle Student details and input
+    class Student
+    {
+        public int RollNo;
+        public string Name;
+        public int Age;
+
+        public void GetDetails()
+        {
+            Console.Write("Enter Roll Number: ");
+            RollNo = Convert.ToInt32(Console.ReadLine());
+
+            Console.Write("Enter Name: ");
+            Name = Console.ReadLine();
+
+            Console.Write("Enter Age: ");
+            Age = Convert.ToInt32(Console.ReadLine());
+        }
+    }
+
+    // Class to display Student details
+    class StudentDisplay
+    {
+        public void ShowDetails(Student s)
+        {
+            Console.WriteLine("\n--- Student Details ---");
+            Console.WriteLine("Roll Number : " + s.RollNo);
+            Console.WriteLine("Name        : " + s.Name);
+            Console.WriteLine("Age         : " + s.Age);
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Student s1 = new Student();     // create Student object
+            s1.GetDetails();                // take input
+
+            StudentDisplay display = new StudentDisplay();
+            display.ShowDetails(s1);        // display details
+
+            Console.ReadLine();
+        }
+    }
+}
+
+2.Jagged Array
+using System;
+
+class JaggedArrayDemo
+{
+    static void Main(string[] args)
+    {
+        // Declare a jagged array with 3 rows
+        int[][] jaggedArray = new int[3][];
+
+        // Initialize each row with different sizes
+        jaggedArray[0] = new int[3]; // 3 elements
+        jaggedArray[1] = new int[2]; // 2 elements
+        jaggedArray[2] = new int[4]; // 4 elements
+
+        Console.WriteLine("Enter elements for the jagged array:");
+
+        // Input values
+        for (int i = 0; i < jaggedArray.Length; i++)
+        {
+            for (int j = 0; j < jaggedArray[i].Length; j++)
+            {
+                Console.Write($"Element[{i}][{j}]: ");
+                jaggedArray[i][j] = Convert.ToInt32(Console.ReadLine());
+            }
+        }
+
+        // Display values
+        Console.WriteLine("\nJagged Array Elements:");
+        for (int i = 0; i < jaggedArray.Length; i++)
+        {
+            for (int j = 0; j < jaggedArray[i].Length; j++)
+            {
+                Console.Write(jaggedArray[i][j] + " ");
+            }
+            Console.WriteLine();
+        }
+
+        Console.ReadLine();
+    }
+}
+
+Dynamic jagged array:
+using System;
+
+class JaggedArrayDynamic
+{
+    static void Main(string[] args)
+    {
+        Console.Write("Enter number of rows for the jagged array: ");
+        int rows = Convert.ToInt32(Console.ReadLine());
+
+        // Declare jagged array
+        int[][] jaggedArray = new int[rows][];
+
+        // Initialize each row dynamically
+        for (int i = 0; i < rows; i++)
+        {
+            Console.Write($"Enter number of columns for row {i}: ");
+            int cols = Convert.ToInt32(Console.ReadLine());
+            jaggedArray[i] = new int[cols];
+
+            // Take input for this row
+            for (int j = 0; j < cols; j++)
+            {
+                Console.Write($"Element[{i}][{j}]: ");
+                jaggedArray[i][j] = Convert.ToInt32(Console.ReadLine());
+            }
+        }
+
+        // Display jagged array
+        Console.WriteLine("\nJagged Array Elements:");
+        for (int i = 0; i < jaggedArray.Length; i++)
+        {
+            for (int j = 0; j < jaggedArray[i].Length; j++)
+            {
+                Console.Write(jaggedArray[i][j] + " ");
+            }
+            Console.WriteLine();
+        }
+
+        Console.ReadLine();
+    }
+}
+
+3. string functions
+
+using System;
+
+class StringOperations
+{
+    static void Main(string[] args)
+    {
+        string str1, str2;
+        int choice;
+
+        // ✅ Enter strings first (outside menu loop)
+        Console.Write("Enter first string: ");
+        str1 = Console.ReadLine();
+        Console.Write("Enter second string: ");
+        str2 = Console.ReadLine();
+
+        do
+        {
+            Console.WriteLine("\n--- String Operations Menu ---");
+            Console.WriteLine("1. Equals");
+            Console.WriteLine("2. Concat");
+            Console.WriteLine("3. Length");
+            Console.WriteLine("4. Compare");
+            Console.WriteLine("5. ToUpper");
+            Console.WriteLine("6. ToLower");
+            Console.WriteLine("7. Replace");
+            Console.WriteLine("8. Split");
+            Console.WriteLine("0. Exit");
+            Console.Write("Enter your choice: ");
+            choice = Convert.ToInt32(Console.ReadLine());
+
+            switch (choice)
+            {
+                case 1:
+                    Console.WriteLine(str1.Equals(str2)
+                        ? "Strings are Equal"
+                        : "Strings are Not Equal");
+                    break;
+
+                case 2:
+                    Console.WriteLine("Concatenated String: " + string.Concat(str1, str2));
+                    break;
+
+                case 3:
+                    Console.WriteLine($"Length of \"{str1}\" = {str1.Length}");
+                    Console.WriteLine($"Length of \"{str2}\" = {str2.Length}");
+                    break;
+
+                case 4:
+                    int result = string.Compare(str1, str2);
+                    if (result == 0)
+                        Console.WriteLine("Strings are Equal");
+                    else if (result < 0)
+                        Console.WriteLine($"{str1} comes before {str2}");
+                    else
+                        Console.WriteLine($"{str1} comes after {str2}");
+                    break;
+
+                case 5:
+                    Console.WriteLine("ToUpper:");
+                    Console.WriteLine(str1.ToUpper());
+                    Console.WriteLine(str2.ToUpper());
+                    break;
+
+                case 6:
+                    Console.WriteLine("ToLower:");
+                    Console.WriteLine(str1.ToLower());
+                    Console.WriteLine(str2.ToLower());
+                    break;
+
+                case 7:
+                    Console.Write("Enter the character/word to replace in first string: ");
+                    string oldVal = Console.ReadLine();
+                    Console.Write("Enter the new character/word: ");
+                    string newVal = Console.ReadLine();
+                    Console.WriteLine("After Replace: " + str1.Replace(oldVal, newVal));
+                    break;
+
+                case 8:
+                    Console.Write("Enter a delimiter to split first string: ");
+                    char delimiter = Convert.ToChar(Console.ReadLine());
+                    string[] parts = str1.Split(delimiter);
+                    Console.WriteLine("Splitted parts:");
+                    foreach (string part in parts)
+                        Console.WriteLine(part);
+                    break;
+
+                case 0:
+                    Console.WriteLine("Exiting program...");
+                    break;
+
+                default:
+                    Console.WriteLine("Invalid choice, try again.");
+                    break;
+            }
+        } while (choice != 0);
+
+        Console.ReadLine();
+    }
+}
+
+4.bmi calculator
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="BMI.aspx.cs" Inherits="BMICalculator.BMI" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>BMI Calculator</title>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div style="width: 300px; margin: 100px auto; padding: 20px; border: 1px solid #ccc;">
+            <h2>BMI Calculator</h2>
+            <br />
+
+            <asp:Label ID="lblHeight" runat="server" Text="Height (cm):"></asp:Label>
+            <asp:TextBox ID="txtHeight" runat="server"></asp:TextBox>
+            <br />
+            <asp:Label ID="lblWeight" runat="server" Text="Weight (kg):"></asp:Label>
+            <asp:TextBox ID="txtWeight" runat="server"></asp:TextBox>
+            <br /><br />
+
+            <asp:Button ID="btnCalculate" runat="server" Text="Calculate BMI" OnClick="btnCalculate_Click" />
+            <br /><br />
+
+            <asp:Label ID="lblResult" runat="server" Font-Bold="true"></asp:Label>
+        </div>
+    </form>
+</body>
+</html>
+
+using System;
+using System.Web.UI;
+
+namespace BMICalculator
+{
+    public partial class BMI : System.Web.UI.Page
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+        }
+
+        protected void btnCalculate_Click(object sender, EventArgs e)
+        {
+            double heightCm = double.Parse(txtHeight.Text);
+            double weightKg = double.Parse(txtWeight.Text);
+
+            double heightM = heightCm / 100.0;
+            double bmi = weightKg / (heightM * heightM);
+
+            bmi = Math.Round(bmi, 1);
+
+            string category = "";
+
+            if (bmi < 18.5)
+                category = "Underweight";
+            else if (bmi < 25)
+                category = "Normal weight";
+            else if (bmi < 30)
+                category = "Overweight";
+            else
+                category = "Obese";
+
+            lblResult.Text = $"Your BMI is {bmi} – {category}";
+        }
+    }
+}
+
+5.signup page with validation
+
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Signup.aspx.cs" Inherits="SignupForm.Signup" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>Signup Form</title>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div style="font-family:Arial; width:350px; margin:auto; border:1px solid black; padding:20px;">
+            <h2>Signup Form</h2>
+
+            <asp:Label Text="Username:" runat="server" />
+            <asp:TextBox ID="txtUsername" runat="server"></asp:TextBox>
+            <asp:RequiredFieldValidator ControlToValidate="txtUsername" ErrorMessage="* Required" ForeColor="Red" runat="server" /><br /><br />
+
+            <asp:Label Text="Email:" runat="server" />
+            <asp:TextBox ID="txtEmail" runat="server"></asp:TextBox>
+            <asp:RequiredFieldValidator ControlToValidate="txtEmail" ErrorMessage="* Required" ForeColor="Red" runat="server" />
+            <asp:RegularExpressionValidator ControlToValidate="txtEmail" ErrorMessage="Invalid Email" 
+                ValidationExpression="\w+@\w+\.\w+" ForeColor="Red" runat="server" /><br /><br />
+
+            <asp:Label Text="Password:" runat="server" />
+            <asp:TextBox ID="txtPassword" TextMode="Password" runat="server"></asp:TextBox>
+            <asp:RequiredFieldValidator ControlToValidate="txtPassword" ErrorMessage="* Required" ForeColor="Red" runat="server" /><br /><br />
+
+            <asp:Label Text="Confirm Password:" runat="server" />
+            <asp:TextBox ID="txtConfirm" TextMode="Password" runat="server"></asp:TextBox>
+            <asp:CompareValidator ControlToValidate="txtConfirm" ControlToCompare="txtPassword" ErrorMessage="Passwords do not match" ForeColor="Red" runat="server" /><br /><br />
+
+            <asp:Button ID="btnSubmit" runat="server" Text="Signup" OnClick="btnSubmit_Click" /><br /><br />
+
+            <asp:Label ID="lblMessage" runat="server" ForeColor="Green"></asp:Label>
+        </div>
+    </form>
+</body>
+</html>
+
+
+using System;
+
+namespace SignupForm
+{
+    public partial class Signup : System.Web.UI.Page
+    {
+        protected void btnSubmit_Click(object sender, EventArgs e)
+        {
+            if (Page.IsValid)
+            {
+                lblMessage.Text = "Signup successful! Welcome, " + txtUsername.Text;
+            }
+        }
+    }
+}
+
+6. ASP .NET webform multi-function number processor
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Login.aspx.cs" Inherits="Multi_Function.Login" %>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <form id="form1" runat="server" class="card">
+        <h2>Login</h2>
+        <div class="input-group">
+            <label for="txtUsername">Username</label>
+            <asp:TextBox ID="txtUsername" runat="server"></asp:TextBox>
+        </div>
+
+        <div class="input-group">
+            <label for="txtPassword">Password</label>
+            <asp:TextBox ID="txtPassword" runat="server" TextMode="Password"></asp:TextBox>
+        </div>
+
+        <asp:Label ID="lblError" runat="server"></asp:Label><br/>
+        <asp:Button ID="btnLogin" runat="server" Text="Login" OnClick="btnLogin_Click" />
+    </form>
+</body>
+</html>
+
+using System;
+using System.Collections.Generic;
+
+namespace Multi_Function
+{
+    public partial class Login : System.Web.UI.Page
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            lblError.Text = "";
+        }
+
+        protected void btnLogin_Click(object sender, EventArgs e)
+        {
+            if (txtUsername.Text == "admin" && txtPassword.Text == "admin")
+            {
+                Session["LoggedIn"] = true;
+                Response.Redirect("Main.aspx");
+            }
+            else
+            {
+                lblError.Text = "Invalid login! Try again.";
+            }
+        }
+    }
+}
+
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Main.aspx.cs" Inherits="Multi_Function.Main" %>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number and String Processor</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="container">
+        <a href="Login.aspx?logout=1">Logout</a>
+        <h2>Number & String Processor</h2>
+        <form id="form1" runat="server">
+            <div class="input-group">
+                <label for="txtInput">Enter Input (String or Number)</label>
+                <asp:TextBox ID="txtInput" runat="server"></asp:TextBox>
+            </div>
+
+            <div class="options">
+                <div class="radioline">
+                    <asp:RadioButton ID="rdoPalindrome" runat="server" GroupName="op" Text="Check Palindrome" Checked="true" />
+                </div>
+
+                <div class="radioline">
+                    <asp:RadioButton ID="rdoFibonacci" runat="server" GroupName="op" Text="Fibonacci Series" />
+                </div>
+
+                <div class="radioline">
+                    <asp:RadioButton ID="rdoSum" runat="server" GroupName="op" Text="Sum of Digits" />
+                </div>
+            </div>
+
+            <asp:Button ID="btnProcess" runat="server" Text="Process" OnClick="btnProcess_Click" />
+            <div class="output">
+                <asp:Label ID="lblOutput" runat="server"></asp:Label>
+            </div>
+        </form>
+    </div>
+</body>
+
+
+</html>
+
+using System;
+using System.Linq;
+
+namespace Multi_Function
+{
+    public partial class Main : System.Web.UI.Page
+    {
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            if (Session["LoggedIn"] == null || !(bool)Session["LoggedIn"])
+                Response.Redirect("Login.aspx");
+
+            // Logout logic
+            if (Request.QueryString["logout"] == "1")
+            {
+                Session.Abandon();
+                Response.Redirect("Login.aspx");
+            }
+        }
+
+        protected void btnProcess_Click(object sender, EventArgs e)
+        {
+            string input = txtInput.Text.Trim();
+
+            // Palindrome check
+            if (rdoPalindrome.Checked)
+            {
+                lblOutput.Text = IsPalindrome(input) ? "Palindrome" : "Not a Palindrome";
+            }
+            // Fibonacci Series
+            else if (rdoFibonacci.Checked)
+            {
+                if (int.TryParse(input, out int n) && n > 0)
+                    lblOutput.Text = string.Join(", ", GenerateFibonacci(n));
+                else
+                    lblOutput.Text = "Enter a valid positive number";
+            }
+            // Sum of Digits (only for 4-digit numbers)
+            else if (rdoSum.Checked)
+            {
+                if (input.Length == 4 && input.All(char.IsDigit))
+                    lblOutput.Text = "Sum: " + SumOfDigits(input);
+                else
+                    lblOutput.Text = "Please enter a 4-digit number for sum of digits.";
+            }
+        }
+
+        // Palindrome Helper
+        private bool IsPalindrome(string s)
+        {
+            var norm = new string(s.ToLower().Where(c => !char.IsWhiteSpace(c)).ToArray());
+            var rev = new string(norm.Reverse().ToArray());
+            return norm == rev;
+        }
+
+        // Fibonacci Helper
+        private int[] GenerateFibonacci(int n)
+        {
+            if (n == 1) 
+                return new int[] { 0 };
+            if (n == 2) 
+                return new int[] { 0, 1 };
+
+            int[] fib = new int[n];
+            fib[0] = 0; fib[1] = 1;
+
+            for (int i = 2; i < n; i++)
+                fib[i] = fib[i - 1] + fib[i - 2];
+
+            return fib;
+        }
+
+        // Sum of Digits Helper
+        private int SumOfDigits(string s)
+        {
+            return s.Where(char.IsDigit).Select(c => int.Parse(c.ToString())).Sum();
+        }
+    }
+}
+
+7.ADO .NET console application for student records
+
+using System;
+using System.Data.SqlClient;
+
+class StudentCRUD
+{
+    static string connectionString = 
+        "Data Source=YOUR_SERVER_NAME;Initial Catalog=StudentDB;Integrated Security=True;";
+
+    static void Main(string[] args)
+    {
+        int choice;
+        do
+        {
+            Console.WriteLine("\n--- Student CRUD Operations ---");
+            Console.WriteLine("1. Insert Student");
+            Console.WriteLine("2. Display Students");
+            Console.WriteLine("3. Update Student");
+            Console.WriteLine("4. Delete Student");
+            Console.WriteLine("0. Exit");
+            Console.Write("Enter your choice: ");
+            choice = Convert.ToInt32(Console.ReadLine());
+
+            switch (choice)
+            {
+                case 1: InsertStudent(); break;
+                case 2: DisplayStudents(); break;
+                case 3: UpdateStudent(); break;
+                case 4: DeleteStudent(); break;
+                case 0: Console.WriteLine("Exiting..."); break;
+                default: Console.WriteLine("Invalid choice!"); break;
+            }
+        } while (choice != 0);
+    }
+
+    static void InsertStudent()
+    {
+        Console.Write("Enter ID: ");
+        int id = int.Parse(Console.ReadLine());
+        Console.Write("Enter Name: ");
+        string name = Console.ReadLine();
+        Console.Write("Enter Marks: ");
+        int marks = int.Parse(Console.ReadLine());
+
+        using (SqlConnection con = new SqlConnection(connectionString))
+        {
+            con.Open();
+            string query = "INSERT INTO Students VALUES(@id,@name,@marks)";
+            SqlCommand cmd = new SqlCommand(query, con);
+            cmd.Parameters.AddWithValue("@id", id);
+            cmd.Parameters.AddWithValue("@name", name);
+            cmd.Parameters.AddWithValue("@marks", marks);
+
+            int rows = cmd.ExecuteNonQuery();
+            Console.WriteLine(rows > 0 ? "Student Inserted Successfully!" : "Insert Failed!");
+        }
+    }
+
+    static void DisplayStudents()
+    {
+        using (SqlConnection con = new SqlConnection(connectionString))
+        {
+            con.Open();
+            string query = "SELECT * FROM Students";
+            SqlCommand cmd = new SqlCommand(query, con);
+            SqlDataReader dr = cmd.ExecuteReader();
+
+            Console.WriteLine("\n--- Student Records ---");
+            while (dr.Read())
+            {
+                Console.WriteLine($"ID: {dr["ID"]}, Name: {dr["Name"]}, Marks: {dr["Marks"]}");
+            }
+        }
+    }
+
+    static void UpdateStudent()
+    {
+        Console.Write("Enter Student ID to Update: ");
+        int id = int.Parse(Console.ReadLine());
+        Console.Write("Enter New Marks: ");
+        int marks = int.Parse(Console.ReadLine());
+
+        using (SqlConnection con = new SqlConnection(connectionString))
+        {
+            con.Open();
+            string query = "UPDATE Students SET Marks=@marks WHERE ID=@id";
+            SqlCommand cmd = new SqlCommand(query, con);
+            cmd.Parameters.AddWithValue("@marks", marks);
+            cmd.Parameters.AddWithValue("@id", id);
+
+            int rows = cmd.ExecuteNonQuery();
+            Console.WriteLine(rows > 0 ? "Student Updated Successfully!" : "Update Failed!");
+        }
+    }
+
+    static void DeleteStudent()
+    {
+        Console.Write("Enter Student ID to Delete: ");
+        int id = int.Parse(Console.ReadLine());
+
+        using (SqlConnection con = new SqlConnection(connectionString))
+        {
+            con.Open();
+            string query = "DELETE FROM Students WHERE ID=@id";
+            SqlCommand cmd = new SqlCommand(query, con);
+            cmd.Parameters.AddWithValue("@id", id);
+
+            int rows = cmd.ExecuteNonQuery();
+            Console.WriteLine(rows > 0 ? "Student Deleted Successfully!" : "Delete Failed!");
+        }
+    }
+}
+
+8.C# program using LINQ to perform the operations on a list of students with properties ID,Name and Marks
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+class Student
+{
+    public int ID { get; set; }
+    public string Name { get; set; }
+    public int Marks { get; set; }
+}
+
+class Program
+{
+    static void Main()
+    {
+        List<Student> students = new List<Student>();
+
+        Console.Write("Enter number of students: ");
+        int n = Convert.ToInt32(Console.ReadLine());
+
+        // Take input for students
+        for (int i = 1; i <= n; i++)
+        {
+            Console.WriteLine($"\nEnter details for Student {i}:");
+
+            Student s = new Student();
+            s.ID = i;
+
+            Console.Write("Enter Name: ");
+            s.Name = Console.ReadLine();
+
+            Console.Write("Enter Marks: ");
+            s.Marks = Convert.ToInt32(Console.ReadLine());
+
+            students.Add(s);
+        }
+
+        Console.WriteLine("\n================ RESULTS ================\n");
+
+        // 1. Students scoring > 75 (descending order of marks)
+        Console.WriteLine("Students scoring > 75 (Descending):");
+        var highScorers = Enumerable.OrderByDescending(
+                              Enumerable.Where(students, s => s.Marks > 75),
+                              s => s.Marks
+                          );
+        foreach (var s in highScorers)
+            Console.WriteLine($"{s.Name} - {s.Marks}");
+
+        Console.WriteLine("\n------------------------------------");
+
+        // 2. All students sorted by marks (descending order)
+        Console.WriteLine("All students sorted by marks (Descending):");
+        var sortedByMarks = Enumerable.OrderByDescending(students, s => s.Marks);
+        foreach (var s in sortedByMarks)
+            Console.WriteLine($"{s.Name} - {s.Marks}");
+
+        Console.WriteLine("\n------------------------------------");
+
+        // 3. Names in alphabetical order
+        Console.WriteLine("Students sorted alphabetically by name:");
+        var sortedByName = Enumerable.OrderBy(students, s => s.Name);
+        foreach (var s in sortedByName)
+            Console.WriteLine($"{s.Name} - {s.Marks}");
+
+        Console.WriteLine("\n------------------------------------");
+
+        // 4. Average, Highest, Lowest marks
+        Console.WriteLine("Statistics:");
+        Console.WriteLine($"Average Marks: {Enumerable.Average(students, s => s.Marks)}");
+        Console.WriteLine($"Highest Marks: {Enumerable.Max(students, s => s.Marks)}");
+        Console.WriteLine($"Lowest Marks: {Enumerable.Min(students, s => s.Marks)}");
+
+        Console.WriteLine("\n------------------------------------");
+
+        // 5. Group students by Marks
+        Console.WriteLine("Students grouped by Marks:");
+        var grouped = Enumerable.GroupBy(students, s => s.Marks);
+        foreach (var group in grouped)
+        {
+            Console.WriteLine($"Marks = {group.Key}");
+            foreach (var s in group)
+                Console.WriteLine($"   {s.Name}");
+        }
+
+        Console.ReadLine();
+    }
+}
+9.ASP .NET MVC program (A hospital management applications allows users to view,add,edit and delete patient details using the MVC pattern.)
+
+using System;
+using System.Linq;
+
+
+namespace HospitalManagementApp 
+{
+    class Program
+    {
+        static void Main(string[] args) 
+        {
+            using (var db = new HospitalContext()) 
+            {
+                while (true) // [cite: 114]
+                {
+                    Console.WriteLine("\n--- Hospital Management ---"); 
+                    Console.WriteLine("1. Add Patient");
+                    Console.WriteLine("2. View Patients"); 
+                    Console.WriteLine("3. Edit Patient"); 
+                    Console.WriteLine("4. Delete Patient"); 
+                    Console.WriteLine("5. Exit"); 
+
+                    Console.Write("Choose an option: ");
+                    int choice=int.Parse(Console.ReadLine());
+                        switch (choice) 
+                        {
+                            case 1: AddPatient(db); 
+                                break; // [cite: 145]
+                            case 2: ViewPatients(db); 
+                                break; // [cite: 148]
+                            case 3: EditPatient(db); 
+                                break; // [cite: 151]
+                            case 4: DeletePatient(db); 
+                                break; // [cite: 154]
+                            case 5: return; // [cite: 156, 157]
+                            default: Console.WriteLine("Invalid choice. Please try again."); 
+                                break; // [cite: 158, 162]
+                        }
+                }
+            }
+        }
+
+        static void AddPatient(HospitalContext db) // [cite: 177]
+        {
+            Console.Write("Enter Name: ");
+            string name = Console.ReadLine(); // [cite: 179, 180]
+            Console.Write("Enter Age: ");
+            int age = int.Parse(Console.ReadLine()); // [cite: 180]
+            Console.Write("Enter Disease: ");
+            string disease = Console.ReadLine(); // [cite: 181]
+
+            var patient = new Patient { Name = name, Age = age, Disease = disease }; // [cite: 182]
+            db.Patients.Add(patient); // [cite: 183]
+            db.SaveChanges(); // [cite: 183]
+            Console.WriteLine("Patient added successfully!"); // [cite: 184]
+        }
+
+        static void ViewPatients(HospitalContext db) // [cite: 185]
+        {
+            Console.WriteLine("\n--- Patient List ---");
+            var patients = db.Patients.ToList(); // [cite: 187]
+            if (!patients.Any())
+            {
+                Console.WriteLine("No patients found.");
+                return;
+            }
+            foreach (var p in patients)
+            {
+                Console.WriteLine($"ID: {p.PatientId}, Name: {p.Name}, Age: {p.Age}, Disease: {p.Disease}"); // [cite: 189]
+            }
+        }
+
+        static void EditPatient(HospitalContext db) // [cite: 193]
+        {
+            Console.Write("Enter Patient ID to Edit: ");
+            int id = int.Parse(Console.ReadLine());
+            var patient = db.Patients.Find(id); // [cite: 193]
+
+            if (patient != null)
+            {
+                Console.Write($"Enter New Name (current: {patient.Name}): ");
+                patient.Name = Console.ReadLine();
+                Console.Write($"Enter New Age (current: {patient.Age}): ");
+                patient.Age = int.Parse(Console.ReadLine());
+                Console.Write($"Enter New Disease (current: {patient.Disease}): ");
+                patient.Disease = Console.ReadLine(); // [cite: 193]
+
+                db.SaveChanges(); // [cite: 193]
+                Console.WriteLine("Patient updated successfully!"); // [cite: 193]
+            }
+            else
+            {
+                Console.WriteLine("Patient not found."); // [cite: 193]
+            }
+        }
+
+        static void DeletePatient(HospitalContext db) // [cite: 193]
+        {
+            Console.Write("Enter Patient ID to Delete: ");
+            int id = int.Parse(Console.ReadLine());
+            var patient = db.Patients.Find(id); // [cite: 245, 246]
+
+            if (patient != null) // [cite: 247]
+            {
+                db.Patients.Remove(patient); // [cite: 249]
+                db.SaveChanges(); // [cite: 250]
+                Console.WriteLine("Patient deleted successfully!"); // [cite: 251]
+            }
+            else
+            {
+                Console.WriteLine("Patient not found."); // [cite: 253, 255]
+            }
+        }
+    }
+}
+
+namespace HospitalManagementApp // [cite: 260] - Changed to match project name
+{
+    
+    public class Patient // [cite: 261]
+    {
+        public int PatientId { get; set; } // [cite: 263]
+        public string Name { get; set; } // [cite: 266]
+        public int Age { get; set; } // [cite: 267]
+        public string Disease { get; set; } // [cite: 268]
+    }
+}
+
+using System.Data.Entity; // [cite: 283]
+
+
+namespace HospitalManagementApp // [cite: 285] - Changed to match project name
+{
+    
+    public class HospitalContext : DbContext // [cite: 287]
+    {
+        // The name of the connection string is passed to the base constructor [cite: 288]
+        public HospitalContext() : base("HospitalDb")
+        {
+        }
+
+        // DbSet property for the Patient entity [cite: 291]
+        public DbSet<Patient> Patients { get; set; }
+    }
+}
+
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+	<configSections>
+		<section name="entityFramework" type="System.Data.Entity.Internal.ConfigFile.EntityFrameworkSection, EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" requirePermission="false" />
+	</configSections>
+	<startup>
+		<supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.7.2" />
+	</startup>
+
+	<connectionStrings>
+		<add name="HospitalDb" connectionString="Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=HospitalDB-MyProject;Integrated Security=True" providerName="System.Data.SqlClient" />
+	</connectionStrings>
+
+	<entityFramework>
+		<providers>
+			<provider invariantName="System.Data.SqlClient" type="System.Data.Entity.SqlServer.SqlProviderServices, EntityFramework.SqlServer" />
+		</providers>
+	</entityFramework>
+</configuration>
+
+
+10. DataReader and DataAdapter
+
+using System;
+using System.Data;
+using System.Data.SqlClient;
+
+class Program
+{
+    static void Main()
+    {
+        string connStr = "Data Source=YOUR_SERVER;Initial Catalog=YOUR_DATABASE;Integrated Security=True";
+
+        // 1️⃣ Using DataReader (connected, forward-only)
+        Console.WriteLine("=== Using SqlDataReader ===");
+        using (SqlConnection con = new SqlConnection(connStr))
+        {
+            SqlCommand cmd = new SqlCommand("SELECT Id, Name, Marks FROM Students", con);
+            con.Open();
+            SqlDataReader reader = cmd.ExecuteReader();
+
+            while (reader.Read())
+            {
+                Console.WriteLine($"ID: {reader["Id"]}, Name: {reader["Name"]}, Marks: {reader["Marks"]}");
+            }
+
+            reader.Close();
+        }
+
+        Console.WriteLine("\n-----------------------------------\n");
+
+        // 2️⃣ Using DataAdapter (disconnected, can fill DataTable)
+        Console.WriteLine("=== Using SqlDataAdapter ===");
+        using (SqlConnection con = new SqlConnection(connStr))
+        {
+            SqlDataAdapter adapter = new SqlDataAdapter("SELECT Id, Name, Marks FROM Students", con);
+            DataTable dt = new DataTable();
+            adapter.Fill(dt);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                Console.WriteLine($"ID: {row["Id"]}, Name: {row["Name"]}, Marks: {row["Marks"]}");
+            }
+        }
+
+        Console.WriteLine("\n=== Program Finished ===");
+        Console.ReadLine();
+    }
+}
+
